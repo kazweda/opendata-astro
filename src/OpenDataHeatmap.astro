@@ -1,0 +1,124 @@
+---
+import { buildHeatmap, MAX_STRENGTH, type OpenDataHeatmapProps } from './heatmap';
+
+type Props = OpenDataHeatmapProps;
+
+const { title, unit = '', positiveColor, negativeColor } = Astro.props;
+const model = buildHeatmap(Astro.props);
+const colorVars = [
+  positiveColor ? `--odh-positive: ${positiveColor}` : '',
+  negativeColor ? `--odh-negative: ${negativeColor}` : '',
+  `--odh-max: ${MAX_STRENGTH}%`,
+]
+  .filter(Boolean)
+  .join('; ');
+---
+
+<figure class="odh" style={colorVars}>
+  <div class="odh-scroll" tabindex="0" role="region" aria-label={title ?? 'ヒートマップ'}>
+    <table>
+      {title && <caption>{title}</caption>}
+      <thead>
+        <tr>
+          <td></td>
+          {model.columns.map((c) => <th scope="col">{c}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          model.rows.map((row) => (
+            <tr>
+              <th scope="row">{row.name}</th>
+              {row.cells.map((cell) => (
+                <td class={`odh-${cell.sign}`} style={`--odh-s: ${cell.strength}%`}>
+                  {cell.text}
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="odh-legend" aria-hidden="true">
+    <span>−{model.maxText}{unit}</span>
+    <span class="odh-legend-bar"></span>
+    <span>+{model.maxText}{unit}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .odh {
+    --odh-positive: rgb(38, 166, 166);
+    --odh-negative: rgb(230, 70, 105);
+    --odh-bg: var(--sl-color-bg, Canvas);
+    margin: 1rem 0;
+  }
+  :global([data-theme='dark']) .odh {
+    --odh-positive: rgb(45, 170, 170);
+    --odh-negative: rgb(225, 75, 110);
+  }
+  .odh-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  table {
+    border-collapse: collapse;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    margin: 0;
+    width: max-content;
+    min-width: 100%;
+  }
+  caption {
+    font-weight: 600;
+    padding-bottom: 0.5rem;
+    text-align: left;
+  }
+  th,
+  td {
+    border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    padding: 0.25rem 0.4rem;
+    white-space: nowrap;
+  }
+  thead th {
+    font-weight: 600;
+    text-align: center;
+  }
+  tbody th {
+    background: var(--odh-bg);
+    font-weight: normal;
+    left: 0;
+    position: sticky;
+    text-align: left;
+    z-index: 1;
+  }
+  tbody td {
+    text-align: right;
+  }
+  .odh-positive {
+    background: color-mix(in srgb, var(--odh-positive) var(--odh-s), transparent);
+  }
+  .odh-negative {
+    background: color-mix(in srgb, var(--odh-negative) var(--odh-s), transparent);
+  }
+  .odh-legend {
+    align-items: center;
+    display: flex;
+    font-size: 0.75rem;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .odh-legend-bar {
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--odh-negative) var(--odh-max), transparent),
+      transparent,
+      color-mix(in srgb, var(--odh-positive) var(--odh-max), transparent)
+    );
+    border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    height: 0.75rem;
+    width: 10rem;
+  }
+</style>

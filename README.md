@@ -88,6 +88,42 @@ import { OpenDataChart } from '@kazweda/opendata-astro';
 - `<html data-theme="dark">` を監視し、ライト / ダークの切り替えに文字色・罫線色を追従させる（Starlight のテーマ切り替えに対応）
 - 1ページに複数置ける。View Transitions（`<ClientRouter />`）でのページ遷移にも対応し、前のページのグラフは破棄する
 
+### ヒートマップ（OpenDataHeatmap）
+
+`dataSet` の `labels` を列、`series` を行にした表を、値の正負と大きさで色分けして表示します。都道府県 × 年代のような 2 次元のデータ向けです。
+
+```mdx
+import { OpenDataHeatmap } from '@kazweda/opendata-astro';
+
+<OpenDataHeatmap
+  dataSet={{
+    labels: ['20～24歳', '25～29歳'],
+    series: [
+      { name: '東京都', values: [45.6, 22.2] },
+      { name: '秋田県', values: [-30.6, -4.8] },
+    ],
+  }}
+  title="純移動率（%）"
+  unit="%"
+  max={30}
+/>
+```
+
+| Prop | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `dataSet` | `DataSet` | （必須） | `labels` が列、`series` の各要素が行になる |
+| `title` | `string` | なし | 表の見出し（`<caption>`） |
+| `unit` | `string` | `''` | 凡例の両端の値に付ける単位 |
+| `max` | `number` | 値の絶対値の最大 | 色がいちばん濃くなる値の絶対値。これを超える値も同じ濃さになる |
+| `decimals` | `number` | `1` | 表示する小数点以下の桁数 |
+| `positiveColor` | `string` | 青緑 | 正の値の色（CSS の色） |
+| `negativeColor` | `string` | 赤 | 負の値の色（CSS の色） |
+
+- ビルド時に HTML の `<table>` として書き出すので、ブラウザ側の JavaScript は使わない。セルに数値も表示し、表として読み上げられる
+- 色はセルの背景に半透明で重ねるので、ライト / ダークのどちらの背景でも使える。`[data-theme="dark"]` のときは既定の色を少し変える
+- 0 は色なし、`max` で最も濃くなる線形の濃淡。文字が読めるよう、最も濃いセルでも色の割合は 65% にとどめる
+- 横幅が足りないときは表だけが横スクロールし、行見出しの列は左端に固定される
+
 ## 0.1.x からの移行
 
 0.2.0 で React コンポーネントから Astro コンポーネントに変わりました。
@@ -106,6 +142,8 @@ src/
 ├── OpenDataChart.astro       # チャートコンポーネント
 ├── chart.ts                  # props から Chart.js の data / options を作る
 ├── render.ts                 # ブラウザで Chart.js を描画し、テーマ切り替えに追従する
+├── OpenDataHeatmap.astro     # ヒートマップ（HTML の表）コンポーネント
+├── heatmap.ts                # props からヒートマップのセルの表示・色の濃さを作る
 ├── integration.ts            # ビルド時のデータ取得（Astro インテグレーション）
 └── fetchers/
       └── estat.ts            # e-Stat API クライアント
