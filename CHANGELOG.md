@@ -5,9 +5,11 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-01
+
 ### Added
 
-- `OpenDataHeatmap` コンポーネントを追加しました。`dataSet` の `labels` を列、`series` を行にした表を、値の正負と大きさで色分けして表示します。ビルド時に HTML の表として書き出すので、ブラウザ側の JavaScript は使いません。
+- `OpenDataHeatmap` コンポーネントを追加しました。`dataSet` の `labels` を列、`series` を行にした表を、値の正負と大きさで色分けして表示します。ビルド時に HTML の表として書き出すので、ブラウザ側の JavaScript は使いません。([#49](https://github.com/kazweda/opendata-astro/pull/49))
 
 ## [0.2.1] - 2026-09-24
 
@@ -40,6 +42,7 @@
 
 0.1.14 以前の変更は [GitHub のコミット履歴](https://github.com/kazweda/opendata-astro/commits/v0.1.14) を参照してください。
 
-[Unreleased]: https://github.com/kazweda/opendata-astro/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/kazweda/opendata-astro/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/kazweda/opendata-astro/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/kazweda/opendata-astro/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/kazweda/opendata-astro/compare/v0.1.14...v0.2.0
