@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `OpenDataHeatmap` コンポーネントを追加しました。`dataSet` の `labels` を列、`series` を行にした表を、値の正負と大きさで色分けして表示します。ビルド時に HTML の表として書き出すので、ブラウザ側の JavaScript は使いません。
+
 ## [0.2.1] - 2026-09-24
 
 ### Fixed
